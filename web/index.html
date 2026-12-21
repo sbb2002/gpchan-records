@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/icon.svg"><title>GPCHAN Records · Studio</title><link rel="stylesheet" href="/main.css"></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="play" viewBox="0 0 24 24"><path d="M7 4L21 12L7 20Z" fill="currentColor"/></symbol><symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol><symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></symbol><symbol id="save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol></svg>
+<header><div class="brand"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="currentColor" stroke="none"/><path d="M6 17a11 11 0 0 1 11-11m0 22a11 11 0 0 0 11-11" stroke="#17141c"/><circle cx="17" cy="17" r="5" fill="#17141c"/><circle cx="17" cy="17" r="1"/></svg>GPCHAN <span>Records</span></div>
+<nav><button class="on" id="studio">스튜디오</button><button id="history">보관함</button></nav>
+<button id="check" title="대여 GPU 연결 확인"><i></i><span>GPU 연결 확인</span></button></header>
+<main>
+<aside>
+<div class="row"><h1>새 곡 만들기</h1><button id="presets"><svg><use href="#save"/></svg>프리셋</button></div>
+<form id="create">
+<fieldset><legend>작사 방식</legend>
+<div id="modes" class="switch"><button type="button" data-mode="topic" aria-pressed="true">반자동</button><button type="button" data-mode="auto">완전자동</button><button type="button" data-mode="manual">수동</button></div>
+<p id="explain"></p></fieldset>
+<div id="input"><div class="row"><label for="text" id="inputLabel">곡 주제</label><small id="count"></small></div>
+<textarea maxlength="2400" id="text"></textarea></div>
+<label for="style">음악 스타일</label>
+<select id="style"><option value="auto">AI 자동 선택</option><option value="rock">얼터너티브 록</option><option value="dream">드림 팝</option><option value="garage">UK 개러지 팝</option></select>
+<div id="voiceField" hidden><label for="voice">보컬 톤</label><select id="voice"><option value="original">곡에 맞게 자동 선택</option><option value="gpchan">지피쨩 · 낮고 선명한 알토</option><option value="gemchan">젬쨩 · 밝고 경쾌한 소프라노</option><option value="claudechan">클로드쨩 · 따뜻한 메조소프라노</option></select></div>
+<label for="render">생성 버전</label><select id="render"><option value="vocal">보컬 강조 · 기본 46초</option><option value="all">세 버전 모두 비교</option><option value="text2music">텍스트 기반</option><option value="cover">코드 가이드 적용</option></select>
+<div id="flow"><span>환경 준비</span><b>›</b><span>작사·편곡</span><b>›</b><span>음원 생성</span><b>›</b><span>저장</span></div>
+<button id="generate" class="primary"><svg><use href="#wave"/></svg><span>노래 생성</span></button>
+</form>
+<div id="status" role="status"></div><button id="retry" hidden>중단된 작업 이어서 실행</button>
+</aside>
+<section id="desk">
+<div class="row"><h2>미리 듣기</h2><select aria-label="작업 선택" id="song"></select></div>
+<div id="empty" hidden>첫 곡을 만들면 여기서 들을 수 있어요.</div>
+<div id="take" hidden>
+<article><canvas id="art" width="600" height="600" aria-label="곡별 앨범 아트"></canvas>
+<div class="player"><div id="version"></div><h3 id="title"></h3><div id="meta"></div>
+<div id="seek"><canvas id="peaks"></canvas><input type="range" aria-label="재생 위치" min="0" max="1000" value="0" id="progress"></div>
+<div class="controls"><button aria-label="이전 버전" id="prev">|◀</button><button aria-label="재생" id="toggle"><svg><use href="#play"/></svg></button><button aria-label="다음 버전" id="next">▶|</button><time id="elapsed"></time><a id="download" aria-label="WAV 다운로드" title="WAV 다운로드" download><svg><use href="#down"/></svg></a></div></div></article>
+<div id="tabs"><button class="on" data-tab="versions">버전 비교</button><button data-tab="lyrics">가사</button><button data-tab="chords">코드 진행</button><button data-tab="brief">생성 정보</button></div>
+<div id="versions"></div><pre id="lyrics" hidden></pre><div id="chords" hidden></div><div id="brief" hidden><pre></pre><button id="reuse">입력 다시 사용</button></div>
+</div>
+</section></main>
+<dialog id="modal"><div class="row"><h2 id="dialogTitle"></h2><button id="close" aria-label="닫기">×</button></div><div id="items"></div><button id="store">현재 설정 저장</button></dialog>
+<audio id="audio"></audio><script src="/app.js"></script></body></html>

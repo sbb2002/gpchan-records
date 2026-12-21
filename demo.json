@@ -1,0 +1,36 @@
+{
+  "title": "리듬 테스트",
+  "intent": "발걸음으로 박자를 맞추는 짧은 연습곡",
+  "style": "garage",
+  "sound": "clear Korean lead",
+  "sections": [
+    {
+      "part": "Verse",
+      "mood": "intimate",
+      "lines": [
+        "창을 열고",
+        "바람을 따라",
+        "한 걸음씩",
+        "발을 맞춰"
+      ]
+    },
+    {
+      "part": "Pre-Chorus",
+      "mood": "tense",
+      "lines": [
+        "하나 둘 셋",
+        "숨을 모아"
+      ]
+    },
+    {
+      "part": "Chorus",
+      "mood": "lift",
+      "lines": [
+        "오른발 왼발",
+        "소리를 따라",
+        "오른발 왼발",
+        "가볍게 뛰어"
+      ]
+    }
+  ]
+}

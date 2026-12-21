@@ -1,0 +1,14 @@
+{
+  "gpchan": {
+    "name": "지피쨩",
+    "tone": "Solo female low alto lead singing in Korean, cool smoky chest voice with a dry grain, close conversational delivery, sharp consonants, short clipped phrases, steady straight notes with minimal vibrato"
+  },
+  "gemchan": {
+    "name": "젬쨩",
+    "tone": "Solo female high soprano lead singing in Korean, bright ringing twang, smiling vowel sounds, nimble playful staccato, buoyant rhythmic accents, quick upward scoops and sparkling head voice"
+  },
+  "claudechan": {
+    "name": "클로드쨩",
+    "tone": "Solo female lyrical mezzo-soprano lead singing in Korean, warm round velvet tone, gentle breathy onset, flowing legato, long sustained vowels with a delicate delayed vibrato, graceful dynamic swells"
+  }
+}
